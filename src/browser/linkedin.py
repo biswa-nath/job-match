@@ -50,6 +50,8 @@ class LinkedInBrowser(JobBoardBrowser):
         """Strip company name and trailing metadata from the raw anchor innerText."""
         if company and company in raw:
             raw = raw[: raw.index(company)].strip()
+        # Remove "(Verified job)" badge and any duplicated text that follows
+        raw = re.sub(r"\s*\(Verified job\).*$", "", raw, flags=re.IGNORECASE).strip()
         return raw
 
     def get_saved_jobs(self, page: Page) -> list[dict]:
